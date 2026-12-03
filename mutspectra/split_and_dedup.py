@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""Split a multi-FASTA file into per-species files and remove duplicates.
-
-Pipeline:
-  1. Every sequence is upper-cased.
-  2. A canonical species name (Genus_epithet) is extracted from each
-     header. If no binomial pair is found, the extractor falls back to a known
-     epithet.
-  3. Each sequence is appended to <out_dir>/<Genus>_<epithet>.fasta
-     (the directory is created if it does not exist).
-  4. Each per-species file is de-duplicated:
-       - equal-length identical sequences -> keep exactly one copy
-       - a shorter sequence that is a strict substring of a longer
-         one -> drop the shorter one
-  5. Statistics ([taxon]: [number of unique sequences]) are printed
-     to stdout.
-
-Usage:
-  python split_and_dedup.py <input.fasta> [--out-dir alignments]
-"""
 
 import os
 import re

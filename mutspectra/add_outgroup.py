@@ -1,24 +1,4 @@
 #!/usr/bin/env python3
-"""
-Add a CytB outgroup sequence to each per-species FASTA in a directory.
-
-For each file <Genus>_<epithet>.fasta in the input directory:
-  1. The species name is derived from the filename.
-  2. The NCBI taxonomy ID (taxid) for that species is looked up via
-     Entrez.esearch on the taxonomy database.
-  3. The parent taxid is fetched with Entrez.efetch.
-  4. Entrez.esearch on the nucleotide DB finds a complete CytB CDS in
-     the parent taxon, excluding the current species and excluding
-     whole mitochondrial genomes. If nothing is found at this level,
-     the script walks up to the parent-of-parent and retries (recursive).
-  5. The first hit is fetched as FASTA, upper-cased, renamed to
-     'OUTGRP_<Genus>_<epithet>' and prepended to the file.
-  6. The result is written to <out_dir>/<filename>.
-
-Usage:
-  python add_outgroup.py --in-dir alignments --out-dir alignments_outgr \\
-      --email your@email.com [--api-key KEY] [--dry-run]
-"""
 
 import os
 import sys
